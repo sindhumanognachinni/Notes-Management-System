@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="text-center mb-3">About Notes App</h4>
+        <p class="text-muted text-center">
+          A secure notes application built using
+          <strong>Flask, MySQL & Bootstrap</strong>.
+        </p>
+        <p>
+          Users can register, login, and manage their private notes safely.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+</body>
+</html>

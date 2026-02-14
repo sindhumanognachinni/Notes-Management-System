@@ -1,0 +1,34 @@
+/* style.css - small customizations */
+body {
+  background-color: #f7fafc;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+
+
+footer {
+  font-size: 0.9rem;
+}
+footer strong {
+  color: #ffc107; /* Gold highlight for your name */
+}
+
+
+.note-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

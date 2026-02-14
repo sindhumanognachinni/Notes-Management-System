@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+</head>
+<body>
+  {% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <h4 class="text-center mb-3">Login</h4>
+
+        <form method="POST">
+
+          <!-- Username -->
+          <div class="mb-2">
+            <label class="form-label">Username</label>
+            <input name="username" class="form-control" required>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-2">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+
+          <!-- CAPTCHA -->
+<div class="mb-3">
+  <label class="form-label">Enter CAPTCHA</label>
+
+  <!-- CAPTCHA BOX -->
+  <div class="border position-relative mb-2"
+       style="
+         height:60px;
+         border-radius:8px;
+         overflow:hidden;
+         background:
+           repeating-linear-gradient(
+             45deg,
+             #cfe2ff,
+             #cfe2ff 10px,
+             #e7f1ff 10px,
+             #e7f1ff 20px
+           );
+       ">
+
+    <!-- STRIKE LINE -->
+    <span style="
+      position:absolute;
+      top:28px;
+      left:-10px;
+      width:120%;
+      height:2px;
+      background:#000;
+      transform:rotate(-6deg);
+      opacity:0.6;
+    "></span>
+
+    <!-- CAPTCHA TEXT -->
+    <span style="
+      position:absolute;
+      top:14px;
+      left:50%;
+      transform:translateX(-50%);
+      font-weight:700;
+      font-size:22px;
+      letter-spacing:6px;
+      color:#111;
+      user-select:none;
+      font-family: monospace;
+    ">
+      {{ captcha }}
+    </span>
+  </div>
+
+  <input name="captcha_input"
+         class="form-control"
+         placeholder="Enter above code"
+         required>
+</div>
+
+          <!-- Submit -->
+          <button class="btn btn-primary w-100">Login</button>
+        </form>
+
+        <!-- Forgot Password -->
+        <div class="text-center mt-2">
+          <a href="{{ url_for('forgot_password') }}" class="text-decoration-none">
+            Forgot password?
+          </a>
+        </div>
+
+        <!-- Register -->
+        <div class="text-center mt-1">
+          <span class="text-muted">Don’t have an account? </span>
+          <a href="{{ url_for('register') }}" class="fw-semibold text-decoration-none">
+            Register
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+</body>
+</html>
